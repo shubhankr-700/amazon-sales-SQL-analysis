@@ -91,14 +91,6 @@ The rankings did not move: same top states, same top categories. What changed is
 
 ---
 
-## Data quality notes
-
-- 33 rows have no `ship_state` (26 of them are non-cancelled orders and are left out of state-level results)
-- 2,572 non-cancelled rows have `amount = 0`
-- Category names are inconsistent in case (`kurta` is lowercase). It still groups correctly, but it is worth tidying
-- Dates arrive as text in dd-mm-yy format, so I did not use them for trend analysis
-
----
 
 ## Run it yourself
 
@@ -121,15 +113,7 @@ amazon-sales-sql-analysis/
 
 ---
 
-## What I'd do next
 
-- Cancellation rate by **state** and **size**
-- Month-over-month net revenue trend
-- Return rates by category and size
-- Rank categories within each state using window functions (`RANK() OVER`)
-- A Power BI or Excel dashboard on top of these results
-
----
 
 ## About me
 
