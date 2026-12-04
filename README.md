@@ -54,7 +54,6 @@ One flat table, `amazon_sales`:
 | 3 | What share of net revenue does each category bring in? | `queries/03_category_revenue_share.sql` |
 | 4 | Which categories have the most cancelled orders? | `queries/04_cancelled_orders_by_category.sql` |
 | 5 | What sells best in West Bengal? | `queries/05_west_bengal_category_sales.sql` |
-| + | Bonus: gross vs net, and cancellation rate | `queries/06_bonus_gross_vs_net_and_cancel_rate.sql` |
 
 ---
 
@@ -96,18 +95,17 @@ The rankings did not move: same top states, same top categories. What changed is
 
 - 33 rows have no `ship_state` (26 of them are non-cancelled orders and are left out of state-level results)
 - 2,572 non-cancelled rows have `amount = 0`
-- Category names are inconsistent in case (`kurta` is lowercase), which the clean view fixes
-- Dates arrive as text, so the clean view converts them with `STR_TO_DATE(order_date, '%d-%m-%y')`
+- Category names are inconsistent in case (`kurta` is lowercase). It still groups correctly, but it is worth tidying
+- Dates arrive as text in dd-mm-yy format, so I did not use them for trend analysis
 
 ---
 
 ## Run it yourself
 
-1. Put the CSV in `data/` as `Amazon_sales_data.csv`
-2. Run `00_setup_and_cleaning.sql`. It creates the database and table, loads the data, runs quality checks and builds the `amazon_sales_clean` view
-3. Run any file in `queries/` and compare with `results/`
-
-You may need `SET GLOBAL local_infile = 1;` before the load step.
+1. In MySQL Workbench, create a database: `CREATE DATABASE amazon;`
+2. Import `data/Amazon_sales_data.csv` into that database using the *Table Data Import Wizard* (right-click the `amazon` schema). Name the table `amazon_sales`.
+3. Make sure the columns are named `idx`, `order_date`, `status`, `category`, `size`, `qty`, `amount` and `ship_state` (the CSV calls the last one `ship-state`, which SQL doesn't like because of the hyphen).
+4. Run any file in `queries/` and compare with `results/`.
 
 ---
 
@@ -116,9 +114,8 @@ You may need `SET GLOBAL local_infile = 1;` before the load step.
 ```
 amazon-sales-sql-analysis/
 ├── README.md
-├── 00_setup_and_cleaning.sql
 ├── data/            # the CSV
-├── queries/         # the 5 core questions + a bonus file
+├── queries/         # the 5 questions
 └── results/         # screenshots of each query output
 ```
 
